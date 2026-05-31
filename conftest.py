@@ -1,0 +1,72 @@
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options as ChromeOptions
+from selenium.webdriver.firefox.options import Options as FirefoxOptions
+import allure
+import pytest
+import datetime
+
+from webdriver_manager.firefox import GeckoDriverManager
+
+from config.environments import Environment, environments, print_environment_info
+from webdriver_manager.chrome import ChromeDriverManager
+from selenium.webdriver.chrome.service import Service
+
+def pytest_addoption(parser):
+    parser.addoption("--env", action="store", default="dev", help="test environment: dev/stage")
+    parser.addoption("--browser", action="store", default="chrome", help="chrome/firefox")
+    parser.addoption("--headless", action="store_true", default=False, help="headless")
+    parser.addoption("--user-type", default=None, help="dev_user/stage_user")
+
+
+@pytest.fixture(scope="session")
+def env_config(request):
+    env = request.config.getoption("--env")
+    return environments[Environment(env)]
+
+
+
+def pytest_configure(config):
+    env = config.getoption("--env")
+    user_type = config.getoption("--user-type")
+    print_environment_info(env, user_type)
+
+
+
+def create_browser(browser: str, headless: str = None):
+    if browser == "chrome":
+        options = ChromeOptions()
+        if headless:
+            options.add_argument("--headless")
+        service = Service(ChromeDriverManager().install())
+        return webdriver.Chrome(options=options, service=service)
+
+    elif browser == "firefox":
+        options = FirefoxOptions()
+        if headless:
+            options.add_argument("--headless")
+        service = Service(GeckoDriverManager().install())
+        return webdriver.Firefox(options=options, service=service)
+
+    else:
+        raise ValueError("Unsupported browser:", browser)
+
+
+@pytest.fixture
+def driver(request):
+    browser = request.config.getoption("--browser").lower()
+    headless = request.config.getoption("--headless")
+    driver = create_browser(browser, headless)
+    yield driver
+    driver.quit()
+
+
+
+@pytest.hookimpl(tryfirst=True, hookwrapper=True)
+def pytest_runtest_makereport(item):
+    outcome = yield
+    report = outcome.get_result()
+    if report.when == "call" and report.failed:
+        driver = item.funcargs.get("driver")
+        if driver:
+            now = str(datetime.datetime.now())[:-7]
+            allure.attach(driver.get_screenshot_as_png(), name=f"screenshot {now}", attachment_type=allure.attachment_type.PNG)
