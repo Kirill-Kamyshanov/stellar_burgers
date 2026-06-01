@@ -1,5 +1,45 @@
 from time import sleep
 
-def test_ss(driver):
-    driver.get("https://stellarburgers.education-services.ru/")
-    assert True
+from base.base_test import BaseTest
+from config.environments import test_users
+from pages.main_page import MainPage
+
+
+class Tests(BaseTest):
+    """Авторизация через кнопку "Войти в аккаунт" на главной странице"""
+    def test_auth_from_main_page_by_personal_acc_button(self, env_config, creds):
+        self.main_page.open()
+        self.main_page.go_to_login_page()
+        self.login_page.login(*creds)
+        # Проверка авторизации
+        self.main_page.check_authorized()
+        sleep(2)
+
+
+
+# Авторизация:
+# Вход через кнопку "Личный кабинет" (с главной)
+# Вход через кнопку в форме регистрации (с регистрации)
+# Вход через кнопку в форме восстановления пароля (с логина)
+
+
+
+
+
+
+# Регистрация:
+# Позитивный тест на успешную регистрацию
+# Негативный тест на поле "Имя" (пустое значение)
+# Негативный тест на поле "Email" (невалидный формат)
+# Негативный тест на поле "Пароль" (менее 6 символов)
+
+# Навигация:
+# Проверка перехода в "Личный кабинет"
+# Проверка перехода по клику на "Конструктор"
+# Проверка перехода по клику на логотип Stellar Burgers
+# Проверка выхода через кнопку "Выйти" в личном кабинете
+
+# Переходы по разделам:
+# Проверка перехода к разделу "Булки"
+# Проверка перехода к разделу "Соусы"
+# Проверка перехода к разделу "Начинки"

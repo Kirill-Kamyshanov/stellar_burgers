@@ -52,7 +52,7 @@ def print_environment_info(env_name, user_type=None):
         print("URL:", config.url)
 
 
-        user_type = user_type.lower() or config.default_user
+        user_type = user_type or config.default_user
         user = test_users.get(user_type)
         if user:
             print("User:", user.name)
