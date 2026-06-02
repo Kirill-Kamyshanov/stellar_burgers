@@ -147,16 +147,17 @@ class TestNavigation(BaseTest):
         self.login_page.check_login_page_opened()
 
 
-
-
-
-    def test_go_to_buns_sector(self):
-        """Проверка перехода к разделу 'Булки'"""
-
-
-    def test_go_to_sauces_sector(self):
-        """Проверка перехода к разделу 'Соусы'"""
-
-
-    def test_go_to_filling_sector(self):
-        """Проверка перехода к разделу 'Начинки'"""
+    @pytest.mark.parametrize("sector, another",
+                             [
+                                 ("sauces", "filling"),
+                                 ("buns", "sauces"),
+                                 ("filling", "sauces"),
+                             ])
+    def test_go_to_specific_sector(self, sector, another):
+        """Проверка перехода к определённому разделу на главной странице.
+        Клик сначала по другому сектору, т.к. 'buns' заранее предвыбран. Проверяется навигация
+        """
+        self.main_page.open()
+        self.main_page.click_at_sector(another)
+        self.main_page.click_at_sector(sector)
+        self.main_page.check_sector_is_selected(sector)

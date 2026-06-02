@@ -7,6 +7,16 @@ class MainPage(BasePage):
     _LOGIN_BUTTON_LOC = ("xpath", '//button[text()="Войти в аккаунт"]')
     _CREATE_A_BURGER_TEXT_LOC = ("xpath", '//h1[text()="Соберите бургер"]')
 
+    # Локаторы конструктора
+    _FILLING_SECTOR_LOC = ("xpath", '//span[text()="Начинки"]/..')
+    _BUNS_SECTOR_LOC = ("xpath", '//span[text()="Булки"]/..')
+    _SAUCES_SECTOR_LOC = ("xpath", '//span[text()="Соусы"]/..')
+
+    _FILLING_SECTOR_SIDE_TITLE_LOC = ("xpath", '//h2[text()="Начинки"]')
+    _BUNS_SECTOR_SIDE_TITLE_LOC = ("xpath", '//h2[text()="Булки"]')
+    _SAUCES_SECTOR_SIDE_TITLE_LOC = ("xpath", '//h2[text()="Соусы"]')
+
+
     def click_enter_acc_button(self):
         """Переход на страницу авторизации для анрега / страницу профиля для рега через кнопку 'Войти в аккаунт'"""
         self.click(self._LOGIN_BUTTON_LOC)
@@ -23,3 +33,43 @@ class MainPage(BasePage):
         assert self.find_element(self._CREATE_A_BURGER_TEXT_LOC).is_displayed(), "Главная страница не открыта"
 
 
+    def click_at_filling_sector(self):
+        """Клик на раздел 'Начинки'"""
+        self.click(self._FILLING_SECTOR_LOC)
+
+
+    def click_at_sauces_sector(self):
+        """Клик на раздел 'Соусы'"""
+        self.click(self._SAUCES_SECTOR_LOC)
+
+
+    def click_at_sector(self, sector: str):
+        """Клик на определённый сектор. Доступны: sauces/buns/filling"""
+        sectors = {"filling": self._FILLING_SECTOR_LOC,
+                   "buns": self._BUNS_SECTOR_LOC,
+                   "sauces": self._SAUCES_SECTOR_LOC
+                   }
+
+        if sector.lower() not in sectors:
+            raise ValueError("Выбран несуществующий сектор. Доступные: sauces/buns/filling")
+
+        target_sector = sectors[sector.lower()]
+        self.click(target_sector)
+        self.wait.until(lambda d: "tab_tab_type_current" in self.find_element(target_sector).get_attribute("class"))
+
+
+
+
+    def check_sector_is_selected(self, sector: str):
+        """Проверка, что нужный сектор выбран"""
+        sectors = {"filling": self._FILLING_SECTOR_LOC,
+                   "buns": self._BUNS_SECTOR_LOC,
+                   "sauces": self._SAUCES_SECTOR_LOC
+                   }
+
+        if sector.lower() not in sectors:
+            raise ValueError("Выбран несуществующий сектор. Доступные: sauces/buns/filling")
+
+        target_sector = sectors[sector.lower()]
+        classes = self.find_element(target_sector).get_attribute("class")
+        assert "tab_tab_type_current__2BEPc" in classes, f"Область {sector!r} не выбрана"

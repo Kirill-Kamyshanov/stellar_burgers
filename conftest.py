@@ -1,5 +1,6 @@
 import random
-
+from selenium.webdriver.firefox.service import Service
+from webdriver_manager.core.driver_cache import DriverCacheManager
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.firefox.options import Options as FirefoxOptions
@@ -13,7 +14,6 @@ from config.environments import Environment, environments, print_environment_inf
 from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.chrome.service import Service
 
-from base.base_page import BasePage
 
 
 def pytest_addoption(parser):
@@ -49,7 +49,10 @@ def create_browser(browser: str, headless: str = None):
         options = FirefoxOptions()
         if headless:
             options.add_argument("--headless")
-        service = Service(GeckoDriverManager().install())
+
+        cache_manager = DriverCacheManager(valid_range=0)
+        firefox_driver_path = GeckoDriverManager(cache_manager=cache_manager).install()
+        service = Service(executable_path=firefox_driver_path)
         return webdriver.Firefox(options=options, service=service)
 
     else:
