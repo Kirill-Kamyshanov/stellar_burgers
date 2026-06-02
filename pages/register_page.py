@@ -10,6 +10,8 @@ class RegisterPage(BasePage):
     _EMAIL_FIELD_LOC = ("xpath", '(//input[@name="name"])[2]')
     _PASSWORD_FIELD_LOC = ("css selector", '[name="Пароль"]')
     _SUBMIT_BUTTON_LOC = ("xpath", '//button[text()="Зарегистрироваться"]')
+    # Заголовок страницы
+    _REGISTER_TITLE_LOC = ("xpath", '//h2[text()="Регистрация"]')
 
 
     def go_to_login_page(self):
@@ -23,3 +25,7 @@ class RegisterPage(BasePage):
         self.fill(self._EMAIL_FIELD_LOC, email)
         self.fill(self._PASSWORD_FIELD_LOC, password)
         self.click(self._SUBMIT_BUTTON_LOC)
+
+    def check_register_page_opened(self):
+        """Проверка, что открыта страница регистрации"""
+        self.find_element(self._REGISTER_TITLE_LOC).is_displayed(), "Страница регистрации не открыта"

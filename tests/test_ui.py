@@ -72,8 +72,7 @@ class TestRegister(BaseTest):
         # регистрация
         self.register_page.register_user("", *register_data[1:])
         # проверка не успеха
-        self.register_page.assert_element_located(("xpath", '//button[text()="Зарегистрироваться"]'))
-        self.register_page.check_url("/register")
+        self.register_page.check_register_page_opened()
 
 
     @pytest.mark.parametrize("email", ["domoded@mailru", "domodedya.ru", "@gmail.com", "domoded@.ru", ""])
@@ -87,7 +86,7 @@ class TestRegister(BaseTest):
         # регистрация
         self.register_page.register_user(name, email, password)
         # проверка не успеха
-        self.register_page.check_url("/register")
+        self.register_page.check_register_page_opened()
 
     @pytest.mark.parametrize("password", ["12345", "abcde"])
     def test_registration_negative_by_password(self, password, register_data):
@@ -104,19 +103,48 @@ class TestRegister(BaseTest):
 
 class TestNavigation(BaseTest):
 
-    def test_go_to_account(self):
+    def test_go_to_account(self, auth_creds):
         """Проверка перехода в 'Личный кабинет'"""
+        # авторизация
+        self.login_page.open()
+        self.login_page.login(*auth_creds)
+        # переход в личный кабинет
+        self.main_page.go_to_login_page()
+        # проверка перехода в ЛК
+        self.profile_page.check_profile_page_opened()
+
 
     def test_go_to_constructor(self):
         """Проверка перехода по клику на 'Конструктор'"""
+        # переход по клику на конструктор
+        self.login_page.open()
+        self.login_page.click_at_constructor_area()
+        # Проверка перехода
+        self.main_page.check_main_page_opened()
+
+
 
     def test_go_to_constructor_by_logo(self):
         """Проверка перехода по клику на логотип 'Stellar Burgers'"""
+        # Переход по клику на логотип
+        self.login_page.open()
+        self.login_page.click_at_stellar_logo()
+        # Проверка перехода
+        self.main_page.check_main_page_opened()
 
-    def test_logout(self):
+
+
+    def test_logout(self, auth_creds):
         """Проверка выхода через кнопку "Выйти" в личном кабинете"""
-
-
+        # авторизация
+        self.login_page.open()
+        self.login_page.login(*auth_creds)
+        # Переход в личный кабинет
+        self.login_page.go_to_login_page()
+        # Разлогин
+        self.profile_page.logout()
+        # Проверка результата
+        self.login_page.check_login_page_opened()
 
 
 

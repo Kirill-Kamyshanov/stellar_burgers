@@ -4,18 +4,12 @@ from time import sleep
 class MainPage(BasePage):
     endpoint = None
 
-    _PERSONAL_ACCOUNT_BUTTON_LOC = ("xpath", '//p[text()="Личный Кабинет"]')
     _LOGIN_BUTTON_LOC = ("xpath", '//button[text()="Войти в аккаунт"]')
-
-
-    def go_to_login_page(self):
-        """Переход на страницу авторизации для анрега / страницу профиля для рега через кнопку 'Личный кабинет'"""
-        self.click(self._PERSONAL_ACCOUNT_BUTTON_LOC)
+    _CREATE_A_BURGER_TEXT_LOC = ("xpath", '//h1[text()="Соберите бургер"]')
 
     def click_enter_acc_button(self):
         """Переход на страницу авторизации для анрега / страницу профиля для рега через кнопку 'Войти в аккаунт'"""
         self.click(self._LOGIN_BUTTON_LOC)
-
 
 
     def check_authorized(self):
@@ -23,5 +17,9 @@ class MainPage(BasePage):
         self.go_to_login_page()
         self.wait_visibility(("xpath", '//a[text()="Профиль"]'))
         self.check_url("/account/profile")
+
+
+    def check_main_page_opened(self):
+        assert self.find_element(self._CREATE_A_BURGER_TEXT_LOC).is_displayed(), "Главная страница не открыта"
 
 

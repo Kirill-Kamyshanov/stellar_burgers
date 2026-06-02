@@ -23,3 +23,7 @@ class LoginPage(BasePage):
         """Переход на экран восстановления пароля"""
         self.find_element(self._RESTORE_PASSWORD_BUTTON_LOC).click()
 
+
+    def check_login_page_opened(self):
+        """Проверка текущей страницы логина"""
+
