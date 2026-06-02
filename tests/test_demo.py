@@ -6,20 +6,42 @@ from pages.main_page import MainPage
 
 
 class Tests(BaseTest):
-    """Авторизация через кнопку "Войти в аккаунт" на главной странице"""
-    def test_auth_from_main_page_by_personal_acc_button(self, env_config, creds):
+
+    def test_auth_from_main_page_by_enter_acc_button(self, env_config, creds):
+        """Авторизация через кнопку "Войти в аккаунт" на главной странице"""
+        self.main_page.open()
+        self.main_page.click_enter_acc_button()
+        self.login_page.login(*creds)
+        # Проверка авторизации
+        self.main_page.check_authorized()
+
+
+    def test_auth_from_main_page_by_login_button(self, env_config, creds):
+        """Авторизация через кнопку "Личный кабинет" на главной странице"""
         self.main_page.open()
         self.main_page.go_to_login_page()
         self.login_page.login(*creds)
         # Проверка авторизации
         self.main_page.check_authorized()
-        sleep(2)
+
+
+    def test_auth_from_register_page(self, env_config, creds):
+        """Авторизация через кнопку в форме регистрации"""
+        self.register_page.open()
+        self.register_page.scroll_to_bottom()
+        self.register_page.go_to_login_page()
+        self.login_page.login(*creds)
+        # Проверка авторизации
+        self.main_page.check_authorized()
 
 
 
-# Авторизация:
-# Вход через кнопку "Личный кабинет" (с главной)
-# Вход через кнопку в форме регистрации (с регистрации)
+    def test_auth_from_restore_password_button(self, env_config, creds):
+        """Авторизация через кнопку в форме восстановления пароля"""
+        self.login_page.open()
+        self.login_page.click_restore_password_button()
+        self.forgot_password_page.restore_password(creds[-1])
+        sleep(1)
 # Вход через кнопку в форме восстановления пароля (с логина)
 
 
