@@ -20,9 +20,8 @@ class MainPage(BasePage):
 
     def check_authorized(self):
         """Проверка успешной авторизации"""
-        success_url = "https://stellarburgers.education-services.ru/account/profile"
         self.go_to_login_page()
         self.wait_visibility(("xpath", '//a[text()="Профиль"]'))
-        self.check_url(success_url)
+        self.check_url("/account/profile")
 
 

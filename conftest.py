@@ -1,10 +1,12 @@
+import random
+
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.firefox.options import Options as FirefoxOptions
 import allure
 import pytest
 import datetime
-
+from faker import Faker
 from webdriver_manager.firefox import GeckoDriverManager
 
 from config.environments import Environment, environments, print_environment_info, test_users
@@ -75,10 +77,24 @@ def pytest_runtest_makereport(item):
             allure.attach(driver.get_screenshot_as_png(), name=f"screenshot {now}", attachment_type=allure.attachment_type.PNG)
 
 
-@pytest.fixture()
-def creds(request, env_config) -> tuple[str, str]:
-    """Возвращает данные для регистрации нужного юзера. По умолчанию берёт креды дефолтного юзера для окружения"""
+
+
+
+@pytest.fixture
+def auth_creds(request, env_config) -> tuple[str, str]:
+    """Возвращает данные для авторизации нужного юзера. По умолчанию берёт креды дефолтного юзера для окружения"""
     user_type = request.config.getoption("--user-type") or env_config.default_user
     email = test_users[user_type].email
     password = test_users[user_type].password
     return email, password
+
+@pytest.fixture
+def register_data() -> tuple[str, str, str]:
+    """Возвращает валидные данные для регистрации юзера"""
+    domains = ["@yandex.ru", "@mail.ru", "@gmail.com", "@yahoo.com"]
+    fake = Faker()
+
+    name = fake.first_name()
+    email = fake.first_name()+fake.last_name()+str(fake.random_digit())+str(fake.random_int(min=100, max=999))+random.choice(domains)
+    password = fake.password()
+    return name, email, password
