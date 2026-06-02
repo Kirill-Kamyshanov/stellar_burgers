@@ -10,7 +10,7 @@ from selenium.webdriver.support import expected_conditions as EC
 
 class TestsAuth(BaseTest):
 
-    def test_auth_from_main_page_by_enter_acc_button(self, env_config, auth_creds):
+    def test_auth_from_main_page_by_enter_acc_button(self, auth_creds):
         """Авторизация через кнопку "Войти в аккаунт" на главной странице"""
         self.main_page.open()
         self.main_page.click_enter_acc_button()
@@ -19,7 +19,7 @@ class TestsAuth(BaseTest):
         self.main_page.check_authorized()
 
 
-    def test_auth_from_main_page_by_login_button(self, env_config, auth_creds):
+    def test_auth_from_main_page_by_login_button(self, auth_creds):
         """Авторизация через кнопку "Личный кабинет" на главной странице"""
         self.main_page.open()
         self.main_page.go_to_login_page()
@@ -28,7 +28,7 @@ class TestsAuth(BaseTest):
         self.main_page.check_authorized()
 
 
-    def test_auth_from_register_page(self, env_config, auth_creds):
+    def test_auth_from_register_page(self, auth_creds):
         """Авторизация через кнопку в форме регистрации"""
         self.register_page.open()
         self.register_page.scroll_to_bottom()
@@ -39,7 +39,7 @@ class TestsAuth(BaseTest):
 
 
 
-    def test_auth_from_restore_password_button(self, env_config, auth_creds):
+    def test_auth_from_restore_password_button(self, auth_creds):
         """Авторизация через кнопку в форме восстановления пароля"""
         self.login_page.open()
         self.login_page.click_restore_password_button()
@@ -52,7 +52,7 @@ class TestsAuth(BaseTest):
 
 class TestRegister(BaseTest):
 
-    def test_registration_success(self, env_config, register_data):
+    def test_registration_success(self, register_data):
         """Успешная регистрация"""
         self.register_page.open()
         # регистрация
@@ -63,7 +63,7 @@ class TestRegister(BaseTest):
         self.main_page.check_authorized()
 
 
-    def test_registration_negative_by_name(self, env_config, register_data):
+    def test_registration_negative_by_name(self, register_data):
         """Попытка регистрации с пустым значением поля 'Имя'.
         Ошибка не отображается, поэтому проверяется по текущей странице.
         На реальном проекте я бы поднял вопрос о добавлении всплывающей ошибки и временно навесил бы sleep(0.5)
@@ -77,7 +77,7 @@ class TestRegister(BaseTest):
 
 
     @pytest.mark.parametrize("email", ["domoded@mailru", "domodedya.ru", "@gmail.com", "domoded@.ru", ""])
-    def test_registration_negative_by_email(self, env_config, register_data, email):
+    def test_registration_negative_by_email(self, register_data, email):
         """Попытка регистрации с невалидным форматом эл. почты
         Ошибка не отображается, поэтому проверяется по текущей странице
         На реальном проекте я бы поднял вопрос о добавлении всплывающей ошибки и временно навесил бы sleep(0.5)
@@ -90,7 +90,7 @@ class TestRegister(BaseTest):
         self.register_page.check_url("/register")
 
     @pytest.mark.parametrize("password", ["12345", "abcde"])
-    def test_registration_negative_by_password(self, env_config, password, register_data):
+    def test_registration_negative_by_password(self, password, register_data):
         """Попытка регистрации с заполнением пароля менее 6 символов. Проверяется по всплывающей ошибке"""
         name, email = register_data[0], register_data[1]
         self.register_page.open()
@@ -102,19 +102,33 @@ class TestRegister(BaseTest):
 
 
 
+class TestNavigation(BaseTest):
+
+    def test_go_to_account(self):
+        """Проверка перехода в 'Личный кабинет'"""
+
+    def test_go_to_constructor(self):
+        """Проверка перехода по клику на 'Конструктор'"""
+
+    def test_go_to_constructor_by_logo(self):
+        """Проверка перехода по клику на логотип 'Stellar Burgers'"""
+
+    def test_logout(self):
+        """Проверка выхода через кнопку "Выйти" в личном кабинете"""
 
 
 
 
 
 
-# Навигация:
-# Проверка перехода в "Личный кабинет"
-# Проверка перехода по клику на "Конструктор"
-# Проверка перехода по клику на логотип Stellar Burgers
-# Проверка выхода через кнопку "Выйти" в личном кабинете
 
-# Переходы по разделам:
-# Проверка перехода к разделу "Булки"
-# Проверка перехода к разделу "Соусы"
-# Проверка перехода к разделу "Начинки"
+    def test_go_to_buns_sector(self):
+        """Проверка перехода к разделу 'Булки'"""
+
+
+    def test_go_to_sauces_sector(self):
+        """Проверка перехода к разделу 'Соусы'"""
+
+
+    def test_go_to_filling_sector(self):
+        """Проверка перехода к разделу 'Начинки'"""

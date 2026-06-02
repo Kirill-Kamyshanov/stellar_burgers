@@ -1,5 +1,6 @@
+from time import sleep
+
 from base.base_page import BasePage
-from conftest import env_config
 
 
 class LoginPage(BasePage):
