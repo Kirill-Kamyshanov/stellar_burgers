@@ -1,16 +1,10 @@
-from time import sleep
-
 import pytest
-
+import allure
 from base.base_test import BaseTest
-from config.environments import test_users
-from pages.main_page import MainPage
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 
 class TestsAuth(BaseTest):
 
-    def test_auth_from_main_page_by_enter_acc_button(self, auth_creds):
+    def test_auth_from_main_page_by_enter_acc_button(self, auth_creds: tuple[str, str]):
         """Авторизация через кнопку "Войти в аккаунт" на главной странице"""
         self.main_page.open()
         self.main_page.click_enter_acc_button()
@@ -19,7 +13,7 @@ class TestsAuth(BaseTest):
         self.main_page.check_authorized()
 
 
-    def test_auth_from_main_page_by_login_button(self, auth_creds):
+    def test_auth_from_main_page_by_login_button(self, auth_creds: tuple[str, str]):
         """Авторизация через кнопку "Личный кабинет" на главной странице"""
         self.main_page.open()
         self.main_page.go_to_login_page()
@@ -28,7 +22,7 @@ class TestsAuth(BaseTest):
         self.main_page.check_authorized()
 
 
-    def test_auth_from_register_page(self, auth_creds):
+    def test_auth_from_register_page(self, auth_creds: tuple[str, str]):
         """Авторизация через кнопку в форме регистрации"""
         self.register_page.open()
         self.register_page.scroll_to_bottom()
@@ -39,7 +33,7 @@ class TestsAuth(BaseTest):
 
 
 
-    def test_auth_from_restore_password_button(self, auth_creds):
+    def test_auth_from_restore_password_button(self, auth_creds: tuple[str, str]):
         """Авторизация через кнопку в форме восстановления пароля"""
         self.login_page.open()
         self.login_page.click_restore_password_button()
@@ -52,7 +46,7 @@ class TestsAuth(BaseTest):
 
 class TestRegister(BaseTest):
 
-    def test_registration_success(self, register_data):
+    def test_registration_success(self, register_data: tuple[str, str, str]):
         """Успешная регистрация"""
         self.register_page.open()
         # регистрация
@@ -63,7 +57,7 @@ class TestRegister(BaseTest):
         self.main_page.check_authorized()
 
 
-    def test_registration_negative_by_name(self, register_data):
+    def test_registration_negative_by_name(self, register_data: tuple[str, str, str]):
         """Попытка регистрации с пустым значением поля 'Имя'.
         Ошибка не отображается, поэтому проверяется по текущей странице.
         На реальном проекте я бы поднял вопрос о добавлении всплывающей ошибки и временно навесил бы sleep(0.5)
@@ -76,7 +70,7 @@ class TestRegister(BaseTest):
 
 
     @pytest.mark.parametrize("email", ["domoded@mailru", "domodedya.ru", "@gmail.com", "domoded@.ru", ""])
-    def test_registration_negative_by_email(self, register_data, email):
+    def test_registration_negative_by_email(self, register_data: tuple[str, str, str], email: str):
         """Попытка регистрации с невалидным форматом эл. почты
         Ошибка не отображается, поэтому проверяется по текущей странице
         На реальном проекте я бы поднял вопрос о добавлении всплывающей ошибки и временно навесил бы sleep(0.5)
@@ -89,7 +83,7 @@ class TestRegister(BaseTest):
         self.register_page.check_register_page_opened()
 
     @pytest.mark.parametrize("password", ["12345", "abcde"])
-    def test_registration_negative_by_password(self, password, register_data):
+    def test_registration_negative_by_password(self, password: str, register_data: tuple[str, str, str]):
         """Попытка регистрации с заполнением пароля менее 6 символов. Проверяется по всплывающей ошибке"""
         name, email = register_data[0], register_data[1]
         self.register_page.open()
@@ -103,7 +97,7 @@ class TestRegister(BaseTest):
 
 class TestNavigation(BaseTest):
 
-    def test_go_to_account(self, auth_creds):
+    def test_go_to_account(self, auth_creds: tuple[str, str]):
         """Проверка перехода в 'Личный кабинет'"""
         # авторизация
         self.login_page.open()
@@ -134,7 +128,7 @@ class TestNavigation(BaseTest):
 
 
 
-    def test_logout(self, auth_creds):
+    def test_logout(self, auth_creds: tuple[str, str]):
         """Проверка выхода через кнопку "Выйти" в личном кабинете"""
         # авторизация
         self.login_page.open()
@@ -153,7 +147,7 @@ class TestNavigation(BaseTest):
                                  ("buns", "sauces"),
                                  ("filling", "sauces"),
                              ])
-    def test_go_to_specific_sector(self, sector, another):
+    def test_go_to_specific_sector(self, sector: str, another: str):
         """Проверка перехода к определённому разделу на главной странице.
         Клик сначала по другому сектору, т.к. 'buns' заранее предвыбран. Проверяется навигация
         """

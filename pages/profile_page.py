@@ -1,5 +1,5 @@
 from base.base_page import BasePage
-
+import allure
 
 class ProfilePage(BasePage):
 

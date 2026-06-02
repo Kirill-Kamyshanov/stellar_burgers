@@ -1,6 +1,5 @@
 from base.base_page import BasePage
-from time import sleep
-
+import allure
 class MainPage(BasePage):
     endpoint = None
 
@@ -30,6 +29,7 @@ class MainPage(BasePage):
 
 
     def check_main_page_opened(self):
+        """Проверка открытия главной страницы"""
         assert self.find_element(self._CREATE_A_BURGER_TEXT_LOC).is_displayed(), "Главная страница не открыта"
 
 

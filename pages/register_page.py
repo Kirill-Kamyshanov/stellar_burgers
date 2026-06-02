@@ -1,6 +1,5 @@
 from base.base_page import BasePage
-from time import sleep
-
+import allure
 class RegisterPage(BasePage):
     endpoint = '/register'
 

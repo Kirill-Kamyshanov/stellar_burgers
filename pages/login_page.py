@@ -1,18 +1,19 @@
-from time import sleep
-
 from base.base_page import BasePage
-
+import allure
 
 class LoginPage(BasePage):
     endpoint = "/login"
+    _ENTER_TITLE_LOC = ("xpath", '//h2[text()="Вход"]')
+    _RESTORE_PASSWORD_BUTTON_LOC = ("xpath", '//a[text()="Восстановить пароль"]')
 
+    # Форма авторизации
     _EMAIL_FIELD_LOC = ("css selector", '[name="name"]')
     _PASSWORD_FIELD_LOC = ("css selector", '[name="Пароль"]')
     _SUBMIT_BUTTON_LOC = ("xpath", '//button[text()="Войти"]')
-    _RESTORE_PASSWORD_BUTTON_LOC = ("xpath", '//a[text()="Восстановить пароль"]')
 
 
-    def login(self, email, password):
+
+    def login(self, email: str, password: str):
         """Авторизация"""
         self.fill(self._EMAIL_FIELD_LOC, email)
         self.fill(self._PASSWORD_FIELD_LOC, password)
@@ -26,4 +27,5 @@ class LoginPage(BasePage):
 
     def check_login_page_opened(self):
         """Проверка текущей страницы логина"""
+        assert self.find_element(self._ENTER_TITLE_LOC).is_displayed(), "Страница логина не открыта"
 

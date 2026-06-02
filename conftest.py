@@ -1,6 +1,5 @@
 import random
 from selenium.webdriver.firefox.service import Service
-from webdriver_manager.core.driver_cache import DriverCacheManager
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.firefox.options import Options as FirefoxOptions
@@ -8,7 +7,6 @@ import allure
 import pytest
 import datetime
 from faker import Faker
-from webdriver_manager.firefox import GeckoDriverManager
 
 from config.environments import Environment, environments, print_environment_info, test_users
 from webdriver_manager.chrome import ChromeDriverManager
@@ -50,10 +48,7 @@ def create_browser(browser: str, headless: str = None):
         if headless:
             options.add_argument("--headless")
 
-        cache_manager = DriverCacheManager(valid_range=0)
-        firefox_driver_path = GeckoDriverManager(cache_manager=cache_manager).install()
-        service = Service(executable_path=firefox_driver_path)
-        return webdriver.Firefox(options=options, service=service)
+        return webdriver.Firefox(options=options)
 
     else:
         raise ValueError("Unsupported browser:", browser)

@@ -1,5 +1,4 @@
-from time import sleep
-
+import allure
 from utils.ui_helper import UIHelper
 
 
