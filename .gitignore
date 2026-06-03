@@ -5,3 +5,4 @@ allure-results/
 *.pyc
 .idea/
 sandbox.py
+__pycache__

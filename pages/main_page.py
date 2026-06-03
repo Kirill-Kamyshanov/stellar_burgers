@@ -16,11 +16,13 @@ class MainPage(BasePage):
     _SAUCES_SECTOR_SIDE_TITLE_LOC = ("xpath", '//h2[text()="Соусы"]')
 
 
+    @allure.step("Переход на страницу авторизации для анрега через кнопку 'Войти в аккаунт'")
     def click_enter_acc_button(self):
-        """Переход на страницу авторизации для анрега / страницу профиля для рега через кнопку 'Войти в аккаунт'"""
+        """Переход на страницу авторизации для анрега через кнопку 'Войти в аккаунт'"""
         self.click(self._LOGIN_BUTTON_LOC)
 
 
+    @allure.step("Проверка успешной авторизации")
     def check_authorized(self):
         """Проверка успешной авторизации"""
         self.go_to_login_page()
@@ -28,21 +30,13 @@ class MainPage(BasePage):
         self.check_url("/account/profile")
 
 
+    @allure.step("Проверка открытия главной страницы")
     def check_main_page_opened(self):
         """Проверка открытия главной страницы"""
         assert self.find_element(self._CREATE_A_BURGER_TEXT_LOC).is_displayed(), "Главная страница не открыта"
 
 
-    def click_at_filling_sector(self):
-        """Клик на раздел 'Начинки'"""
-        self.click(self._FILLING_SECTOR_LOC)
-
-
-    def click_at_sauces_sector(self):
-        """Клик на раздел 'Соусы'"""
-        self.click(self._SAUCES_SECTOR_LOC)
-
-
+    @allure.step("Клик на определённый сектор")
     def click_at_sector(self, sector: str):
         """Клик на определённый сектор. Доступны: sauces/buns/filling"""
         sectors = {"filling": self._FILLING_SECTOR_LOC,
@@ -60,6 +54,7 @@ class MainPage(BasePage):
 
 
 
+    @allure.step("Проверка, что нужный сектор выбран")
     def check_sector_is_selected(self, sector: str):
         """Проверка, что нужный сектор выбран"""
         sectors = {"filling": self._FILLING_SECTOR_LOC,
