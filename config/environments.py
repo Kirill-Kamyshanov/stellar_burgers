@@ -10,7 +10,6 @@ class Environment(Enum):
         return self.value
 
 
-
 @dataclass
 class UsersCreds:
     name: str
@@ -19,8 +18,8 @@ class UsersCreds:
 
 
 test_users = {
-    "dev_user": UsersCreds(name = "Varfolomey", email="varfolomeypeskov1604@mail.ru", password="iamacrayfish"),
-    "stage_user": UsersCreds(name = "Navuhodonosor", email="navuhodonosorpetrov1341@mail.ru", password="qwerty123")
+    "dev_user": UsersCreds(name="Varfolomey", email="varfolomeypeskov1604@mail.ru", password="iamacrayfish"),
+    "stage_user": UsersCreds(name="Navuhodonosor", email="navuhodonosorpetrov1341@mail.ru", password="qwerty123")
 }
 
 
@@ -42,7 +41,7 @@ environments = {
 }
 
 
-def print_environment_info(env_name, user_type=None):
+def print_environment_info(env_name: str, user_type=None):
     """Вывод информации о тестовом окружении"""
     try:
         env = Environment(env_name)
@@ -50,7 +49,6 @@ def print_environment_info(env_name, user_type=None):
 
         print("Environment:", env)
         print("URL:", config.url)
-
 
         user_type = user_type or config.default_user
         user = test_users.get(user_type)

@@ -1,8 +1,8 @@
 from base.base_page import BasePage
 import allure
 
-class ProfilePage(BasePage):
 
+class ProfilePage(BasePage):
     _ACCOUNT_TEXT_LOC = ("xpath", '//p[text()="В этом разделе вы можете изменить свои персональные данные"]')
     _LOGOUT_BUTTON_LOC = ("xpath", '//button[text()="Выход"]')
 
@@ -11,7 +11,6 @@ class ProfilePage(BasePage):
         """Проверка открытия страницы профиля авторизованного юзера"""
         assert self.find_element(self._ACCOUNT_TEXT_LOC).is_displayed(), \
             "Элемент с текстом для зарегистрированного юзера не отображён"
-
 
     @allure.step("Разлогиниться")
     def logout(self):

@@ -1,5 +1,7 @@
 from base.base_page import BasePage
 import allure
+
+
 class RegisterPage(BasePage):
     endpoint = '/register'
 
@@ -12,12 +14,10 @@ class RegisterPage(BasePage):
     # Заголовок страницы
     _REGISTER_TITLE_LOC = ("xpath", '//h2[text()="Регистрация"]')
 
-
     @allure.step("Переход на страницу авторизации")
     def go_to_login_page(self):
         """Переход на страницу авторизации"""
         self.find_element(self._LOGIN_BUTTON_LOC).click()
-
 
     @allure.step("Регистрация юзера")
     def register_user(self, name: str, email: str, password: str):

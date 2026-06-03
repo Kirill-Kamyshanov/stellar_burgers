@@ -13,7 +13,6 @@ from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.chrome.service import Service
 
 
-
 def pytest_addoption(parser):
     parser.addoption("--env", action="store", default="dev", help="test environment: dev/stage")
     parser.addoption("--browser", action="store", default="chrome", help="chrome/firefox")
@@ -27,12 +26,10 @@ def env_config(request):
     return environments[Environment(env)]
 
 
-
 def pytest_configure(config):
     env = config.getoption("--env")
     user_type = config.getoption("--user-type")
     print_environment_info(env, user_type)
-
 
 
 def create_browser(browser: str, headless: str = None):
@@ -63,7 +60,6 @@ def driver(request):
     driver.quit()
 
 
-
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item):
     outcome = yield
@@ -72,11 +68,11 @@ def pytest_runtest_makereport(item):
         driver = item.funcargs.get("driver")
         if driver:
             now = str(datetime.datetime.now())[:-7]
-            allure.attach(driver.get_screenshot_as_png(), name=f"screenshot {now}", attachment_type=allure.attachment_type.PNG)
+            allure.attach(driver.get_screenshot_as_png(), name=f"screenshot {now}",
+                          attachment_type=allure.attachment_type.PNG)
 
 
-
-
+# Тестовые данные
 
 @pytest.fixture
 def auth_creds(request, env_config) -> tuple[str, str]:
@@ -86,6 +82,7 @@ def auth_creds(request, env_config) -> tuple[str, str]:
     password = test_users[user_type].password
     return email, password
 
+
 @pytest.fixture
 def register_data() -> tuple[str, str, str]:
     """Возвращает валидные данные для регистрации юзера"""
@@ -93,6 +90,7 @@ def register_data() -> tuple[str, str, str]:
     fake = Faker()
 
     name = fake.first_name()
-    email = fake.first_name()+fake.last_name()+str(fake.random_digit())+str(fake.random_int(min=100, max=999))+random.choice(domains)
+    email = fake.first_name() + fake.last_name() + str(fake.random_digit()) + str(
+        fake.random_int(min=100, max=999)) + random.choice(domains)
     password = fake.password()
     return name, email, password

@@ -7,10 +7,9 @@ class BasePage(UIHelper):
     endpoint = None
 
     # Общие локаторы в шапке сервиса
-    _CONSTRUCTOR_BUTTON_LOC = ("xpath" , '//p[text()="Конструктор"]')
+    _CONSTRUCTOR_BUTTON_LOC = ("xpath", '//p[text()="Конструктор"]')
     _PERSONAL_ACCOUNT_BUTTON_LOC = ("xpath", '//p[text()="Личный Кабинет"]')
     _BURGER_LOGO_BUTTON_LOC = ("css selector", '[class="AppHeader_header__logo__2D0X2"]')
-
 
     @allure.step("Переход к конструктору через область в шапке сайта")
     def click_at_constructor_area(self):
@@ -26,4 +25,3 @@ class BasePage(UIHelper):
     def click_at_stellar_logo(self):
         """Клик на логотип 'Stellar burgers'"""
         self.click(self._BURGER_LOGO_BUTTON_LOC)
-

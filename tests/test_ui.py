@@ -2,6 +2,7 @@ import pytest
 import allure
 from base.base_test import BaseTest
 
+
 @allure.feature("Auth")
 class TestsAuth(BaseTest):
 
@@ -109,7 +110,6 @@ class TestRegister(BaseTest):
             self.register_page.register_user(name, email, password)
         with allure.step("Проверка, что регистрация не прошла"):
             self.register_page.assert_element_located(("xpath", '//p[text()="Некорректный пароль"]'))
-
 
 
 @allure.feature("Navigation")

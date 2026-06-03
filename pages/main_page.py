@@ -1,5 +1,7 @@
 from base.base_page import BasePage
 import allure
+
+
 class MainPage(BasePage):
     endpoint = None
 
@@ -15,12 +17,10 @@ class MainPage(BasePage):
     _BUNS_SECTOR_SIDE_TITLE_LOC = ("xpath", '//h2[text()="Булки"]')
     _SAUCES_SECTOR_SIDE_TITLE_LOC = ("xpath", '//h2[text()="Соусы"]')
 
-
     @allure.step("Переход на страницу авторизации для анрега через кнопку 'Войти в аккаунт'")
     def click_enter_acc_button(self):
         """Переход на страницу авторизации для анрега через кнопку 'Войти в аккаунт'"""
         self.click(self._LOGIN_BUTTON_LOC)
-
 
     @allure.step("Проверка успешной авторизации")
     def check_authorized(self):
@@ -29,12 +29,10 @@ class MainPage(BasePage):
         self.wait_visibility(("xpath", '//a[text()="Профиль"]'))
         self.check_url("/account/profile")
 
-
     @allure.step("Проверка открытия главной страницы")
     def check_main_page_opened(self):
         """Проверка открытия главной страницы"""
         assert self.find_element(self._CREATE_A_BURGER_TEXT_LOC).is_displayed(), "Главная страница не открыта"
-
 
     @allure.step("Клик на определённый сектор")
     def click_at_sector(self, sector: str):
@@ -50,9 +48,6 @@ class MainPage(BasePage):
         target_sector = sectors[sector.lower()]
         self.click(target_sector)
         self.wait.until(lambda d: "tab_tab_type_current" in self.find_element(target_sector).get_attribute("class"))
-
-
-
 
     @allure.step("Проверка, что нужный сектор выбран")
     def check_sector_is_selected(self, sector: str):

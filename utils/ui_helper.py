@@ -5,12 +5,10 @@ from selenium.webdriver.support import expected_conditions as EC
 
 
 class UIHelper:
-    def __init__(self, driver):
+    def __init__(self, driver, timeout: int):
         self.driver = driver
-        self.wait = WebDriverWait(driver, env_config.timeout)
+        self.wait = WebDriverWait(driver, timeout)
         self.action = ActionChains(self.driver)
-
-
 
     def open(self):
         """Открытие страницы"""
@@ -57,7 +55,7 @@ class UIHelper:
         """Прокрутка страницы вверх до конца"""
         self.driver.execute_script("window.scrollTo(0, 0);")
 
-    def scroll_by(self, x: int ,y: int):
+    def scroll_by(self, x: int, y: int):
         """Прокрутка страницы на нужное число пикселей"""
         self.driver.execute_script(f"window.scrollBy({x}, {y});")
 
