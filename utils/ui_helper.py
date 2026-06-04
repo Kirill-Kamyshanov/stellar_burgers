@@ -50,17 +50,3 @@ class UIHelper:
     def scroll_to_bottom(self):
         """Прокрутка страницы вниз до конца"""
         self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
-
-    def scroll_to_top(self):
-        """Прокрутка страницы вверх до конца"""
-        self.driver.execute_script("window.scrollTo(0, 0);")
-
-    def scroll_by(self, x: int, y: int):
-        """Прокрутка страницы на нужное число пикселей"""
-        self.driver.execute_script(f"window.scrollBy({x}, {y});")
-
-    def scroll_to_element(self, locator: tuple):
-        """Прокрутка страницы до видимости элемента + 500 пикселей вниз для видимости пространства под ним"""
-        element = self.find_element(locator)
-        self.action.scroll_to_element(element).perform()
-        self.scroll_by(0, 500)

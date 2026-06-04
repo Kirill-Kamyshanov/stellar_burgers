@@ -15,7 +15,7 @@ class RegisterPage(BasePage):
     _REGISTER_TITLE_LOC = ("xpath", '//h2[text()="Регистрация"]')
 
     @allure.step("Переход на страницу авторизации")
-    def go_to_login_page(self):
+    def click_at_personal_account_button(self):
         """Переход на страницу авторизации"""
         self.find_element(self._LOGIN_BUTTON_LOC).click()
 
@@ -30,4 +30,4 @@ class RegisterPage(BasePage):
     @allure.step("Проверка, что открыта страница регистрации")
     def check_register_page_opened(self):
         """Проверка, что открыта страница регистрации"""
-        self.find_element(self._REGISTER_TITLE_LOC).is_displayed(), "Страница регистрации не открыта"
+        assert self.find_element(self._REGISTER_TITLE_LOC).is_displayed(), "Страница регистрации не открыта"

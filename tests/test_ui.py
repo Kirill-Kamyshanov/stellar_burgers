@@ -25,7 +25,7 @@ class TestsAuth(BaseTest):
         """Авторизация через кнопку "Личный кабинет" на главной странице"""
         with allure.step("Авторизация"):
             self.main_page.open()
-            self.main_page.go_to_login_page()
+            self.main_page.click_at_personal_account_button()
             self.login_page.login(*auth_creds)
         with allure.step("Проверка авторизации"):
             self.main_page.check_authorized()
@@ -37,7 +37,7 @@ class TestsAuth(BaseTest):
         with allure.step("Авторизация"):
             self.register_page.open()
             self.register_page.scroll_to_bottom()
-            self.register_page.go_to_login_page()
+            self.register_page.click_at_personal_account_button()
             self.login_page.login(*auth_creds)
         with allure.step("Проверка авторизации"):
             self.main_page.check_authorized()
@@ -124,7 +124,7 @@ class TestNavigation(BaseTest):
             self.login_page.open()
             self.login_page.login(*auth_creds)
         with allure.step("Переход в личный кабинет"):
-            self.main_page.go_to_login_page()
+            self.main_page.click_at_personal_account_button()
         with allure.step("Проверка, что открыт личный кабинет"):
             self.profile_page.check_profile_page_opened()
 
@@ -159,7 +159,7 @@ class TestNavigation(BaseTest):
             self.login_page.open()
             self.login_page.login(*auth_creds)
         with allure.step("Переход в личный кабинет"):
-            self.login_page.go_to_login_page()
+            self.login_page.click_at_personal_account_button()
         with allure.step("Разлогин"):
             self.profile_page.logout()
         with allure.step("Проверка результата"):

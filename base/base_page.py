@@ -17,8 +17,8 @@ class BasePage(UIHelper):
         self.click(self._CONSTRUCTOR_BUTTON_LOC)
 
     @allure.step("Переход на страницу авторизации для анрега / страницу профиля для рега через кнопку 'Личный кабинет'")
-    def go_to_login_page(self):
-        """Переход на страницу авторизации для анрега / страницу профиля для рега через кнопку 'Личный кабинет'"""
+    def click_at_personal_account_button(self):
+        """Клик на иконку 'Личный кабинет' в шапке"""
         self.click(self._PERSONAL_ACCOUNT_BUTTON_LOC)
 
     @allure.step("Клик на логотип 'Stellar burgers'")

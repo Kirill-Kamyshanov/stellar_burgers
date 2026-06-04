@@ -1,5 +1,6 @@
 import random
-from selenium.webdriver.firefox.service import Service
+from selenium.webdriver.firefox.service import Service as FirefoxService
+from webdriver_manager.firefox import GeckoDriverManager
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.firefox.options import Options as FirefoxOptions
@@ -10,7 +11,7 @@ from faker import Faker
 
 from config.environments import Environment, environments, print_environment_info, test_users
 from webdriver_manager.chrome import ChromeDriverManager
-from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.chrome.service import Service as ChromeService
 
 
 def pytest_addoption(parser):
@@ -37,15 +38,15 @@ def create_browser(browser: str, headless: str = None):
         options = ChromeOptions()
         if headless:
             options.add_argument("--headless")
-        service = Service(ChromeDriverManager().install())
+        service = ChromeService(ChromeDriverManager().install())
         return webdriver.Chrome(options=options, service=service)
 
     elif browser == "firefox":
         options = FirefoxOptions()
         if headless:
             options.add_argument("--headless")
-
-        return webdriver.Firefox(options=options)
+        service = FirefoxService(GeckoDriverManager().install())
+        return webdriver.Firefox(options=options, service=service)
 
     else:
         raise ValueError("Unsupported browser:", browser)
@@ -88,9 +89,9 @@ def register_data() -> tuple[str, str, str]:
     """Возвращает валидные данные для регистрации юзера"""
     domains = ["@yandex.ru", "@mail.ru", "@gmail.com", "@yahoo.com"]
     fake = Faker()
-
-    name = fake.first_name()
-    email = fake.first_name() + fake.last_name() + str(fake.random_digit()) + str(
+    first_name, last_name = fake.first_name(), fake.last_name()
+    name = f"{first_name} {last_name}"
+    email = first_name.lower() + last_name.lower() + str(fake.random_digit()) + str(
         fake.random_int(min=100, max=999)) + random.choice(domains)
     password = fake.password()
     return name, email, password
