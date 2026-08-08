@@ -3,12 +3,12 @@ import allure
 from base.base_test import BaseTest
 
 
+@pytest.mark.regression
 @allure.feature("Auth")
 class TestsAuth(BaseTest):
 
     @allure.title("Авторизация через кнопку 'Войти в аккаунт' на главной странице")
     @pytest.mark.smoke
-    @pytest.mark.regression
     def test_auth_from_main_page_by_enter_acc_button(self, auth_creds: tuple[str, str]):
         """Авторизация через кнопку "Войти в аккаунт" на главной странице"""
         with allure.step("Авторизация"):
@@ -20,7 +20,6 @@ class TestsAuth(BaseTest):
 
     @allure.title("Авторизация через кнопку 'Личный кабинет' на главной странице")
     @pytest.mark.smoke
-    @pytest.mark.regression
     def test_auth_from_main_page_by_login_button(self, auth_creds: tuple[str, str]):
         """Авторизация через кнопку "Личный кабинет" на главной странице"""
         with allure.step("Авторизация"):
@@ -31,7 +30,6 @@ class TestsAuth(BaseTest):
             self.main_page.check_authorized()
 
     @allure.title("Авторизация через кнопку в форме регистрации")
-    @pytest.mark.regression
     def test_auth_from_register_page(self, auth_creds: tuple[str, str]):
         """Авторизация через кнопку в форме регистрации"""
         with allure.step("Авторизация"):
@@ -43,7 +41,6 @@ class TestsAuth(BaseTest):
             self.main_page.check_authorized()
 
     @allure.title("Авторизация через кнопку в форме восстановления пароля")
-    @pytest.mark.regression
     def test_auth_from_restore_password_button(self, auth_creds: tuple[str, str]):
         """Авторизация через кнопку в форме восстановления пароля"""
         with allure.step("Авторизация"):
@@ -60,7 +57,6 @@ class TestRegister(BaseTest):
 
     @allure.title("Успешная регистрация")
     @pytest.mark.smoke
-    @pytest.mark.regression
     def test_registration_success(self, register_data: tuple[str, str, str]):
         """Успешная регистрация"""
         with allure.step("Регистрация"):
@@ -72,7 +68,6 @@ class TestRegister(BaseTest):
             self.main_page.check_authorized()
 
     @allure.title("Попытка регистрации с пустым значением поля 'Имя'")
-    @pytest.mark.regression
     def test_registration_negative_by_name(self, register_data: tuple[str, str, str]):
         """Попытка регистрации с пустым значением поля 'Имя'.
         Ошибка не отображается, поэтому проверяется по элементу на странице регистрации.
@@ -85,7 +80,6 @@ class TestRegister(BaseTest):
             self.register_page.check_register_page_opened()
 
     @allure.title("Попытка регистрации с невалидным форматом эл. почты")
-    @pytest.mark.regression
     @pytest.mark.parametrize("email", ["domoded@mailru", "domodedya.ru", "@gmail.com", "domoded@.ru", ""])
     def test_registration_negative_by_email(self, register_data: tuple[str, str, str], email: str):
         """Попытка регистрации с невалидным форматом эл. почты
@@ -100,7 +94,6 @@ class TestRegister(BaseTest):
             self.register_page.check_register_page_opened()
 
     @allure.title("Попытка регистрации с заполнением пароля менее 6 символов")
-    @pytest.mark.regression
     @pytest.mark.parametrize("password", ["12345", "abcde"])
     def test_registration_negative_by_password(self, password: str, register_data: tuple[str, str, str]):
         """Попытка регистрации с заполнением пароля менее 6 символов. Проверяется по всплывающей ошибке"""
@@ -117,7 +110,6 @@ class TestNavigation(BaseTest):
 
     @allure.title("Проверка перехода в 'Личный кабинет'")
     @pytest.mark.smoke
-    @pytest.mark.regression
     def test_go_to_account(self, auth_creds: tuple[str, str]):
         """Проверка перехода в 'Личный кабинет'"""
         with allure.step("Авторизация"):
@@ -130,7 +122,6 @@ class TestNavigation(BaseTest):
 
     @allure.title("Проверка перехода по клику на 'Конструктор'")
     @pytest.mark.smoke
-    @pytest.mark.regression
     def test_go_to_constructor(self):
         """Проверка перехода по клику на 'Конструктор'"""
         with allure.step("Переход по клику на конструктор"):
@@ -141,7 +132,6 @@ class TestNavigation(BaseTest):
 
     @allure.title("Проверка перехода по клику на логотип 'Stellar Burgers'")
     @pytest.mark.smoke
-    @pytest.mark.regression
     def test_go_to_constructor_by_logo(self):
         """Проверка перехода по клику на логотип 'Stellar Burgers'"""
         with allure.step("Переход по клику на логотип"):
@@ -152,7 +142,6 @@ class TestNavigation(BaseTest):
 
     @allure.title("Проверка выхода через кнопку 'Выйти' в личном кабинете")
     @pytest.mark.smoke
-    @pytest.mark.regression
     def test_logout(self, auth_creds: tuple[str, str]):
         """Проверка выхода через кнопку "Выйти" в личном кабинете"""
         with allure.step("Авторизация"):
@@ -166,7 +155,6 @@ class TestNavigation(BaseTest):
             self.login_page.check_login_page_opened()
 
     @pytest.mark.smoke
-    @pytest.mark.regression
     @pytest.mark.parametrize("sector, another",
                              [
                                  ("sauces", "filling"),

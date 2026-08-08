@@ -2,6 +2,7 @@ venv/
 pycache/
 .pytest_cache/
 allure-results/
+allure-report/
 *.pyc
 .idea/
 sandbox.py
