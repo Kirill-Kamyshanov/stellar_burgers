@@ -1,25 +1,24 @@
+x-common_settings: &common_settings
+  user: root
+  volumes:
+    - ./allure-results:/framework/allure-results
+  build:
+    context: .
+
 services:
   tests_chrome:
+    <<: *common_settings
     build:
-      context: .
       dockerfile: Dockerfile.chrome
-    user: root
-    command: ["--browser=chrome"]
-    volumes:
-      - ./allure-results:/framework/allure-results
+    command: "--browser=chrome"
     profiles:
       - chrome
 
 
   tests_firefox:
+    <<: *common_settings
     build:
-      context: .
       dockerfile: Dockerfile.firefox
-    user: root
-    command: ["--browser=firefox"]
-    volumes:
-      - ./allure-results:/framework/allure-results
-#    environment:
-#      - ENV=${ENV}
+    command: "--browser=firefox"
     profiles:
       - firefox
