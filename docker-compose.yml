@@ -1,0 +1,25 @@
+services:
+  tests_chrome:
+    build:
+      context: .
+      dockerfile: Dockerfile.chrome
+    user: root
+    command: ["--browser=chrome"]
+    volumes:
+      - ./allure-results:/framework/allure-results
+    profiles:
+      - chrome
+
+
+  tests_firefox:
+    build:
+      context: .
+      dockerfile: Dockerfile.firefox
+    user: root
+    command: ["--browser=firefox"]
+    volumes:
+      - ./allure-results:/framework/allure-results
+#    environment:
+#      - ENV=${ENV}
+    profiles:
+      - firefox

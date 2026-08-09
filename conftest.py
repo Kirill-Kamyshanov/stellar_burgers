@@ -22,7 +22,7 @@ def pytest_addoption(parser):
 
 
 @pytest.fixture(scope="session")
-def env_config(request):
+def env_config(request: pytest.FixtureRequest):
     env = request.config.getoption("--env")
     return environments[Environment(env)]
 
@@ -30,7 +30,8 @@ def env_config(request):
 def pytest_configure(config):
     env = config.getoption("--env")
     user_type = config.getoption("--user-type")
-    print_environment_info(env, user_type)
+    browser = config.getoption("--browser")
+    print_environment_info(env, browser,  user_type)
 
 
 def create_browser(browser: str, headless: str = None):
@@ -38,6 +39,9 @@ def create_browser(browser: str, headless: str = None):
         options = ChromeOptions()
         if headless:
             options.add_argument("--headless")
+            options.add_argument("--no-sandbox")
+            options.add_argument("--disable-dev-shm-usage")
+            options.add_argument("--disable-gpu")
         service = ChromeService(ChromeDriverManager().install())
         return webdriver.Chrome(options=options, service=service)
 
@@ -56,7 +60,7 @@ def create_browser(browser: str, headless: str = None):
 def driver(request):
     browser = request.config.getoption("--browser").lower()
     headless = request.config.getoption("--headless")
-    driver = create_browser(browser, headless)
+    driver = create_browser(browser, headless=headless)
     yield driver
     driver.quit()
 

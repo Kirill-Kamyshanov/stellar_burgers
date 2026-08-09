@@ -41,7 +41,7 @@ environments = {
 }
 
 
-def print_environment_info(env_name: str, user_type=None):
+def print_environment_info(env_name: str, browser: str, user_type=None):
     """Вывод информации о тестовом окружении"""
     try:
         env = Environment(env_name)
@@ -49,6 +49,7 @@ def print_environment_info(env_name: str, user_type=None):
 
         print("Environment:", env)
         print("URL:", config.url)
+        print("Browser:", browser)
 
         user_type = user_type or config.default_user
         user = test_users.get(user_type)
