@@ -3,4 +3,4 @@ RUN apt-get update && apt-get install -y firefox-esr && rm -rf /var/lib/apt/list
 WORKDIR /framework
 COPY . .
 RUN pip install -r requirements.txt
-ENTRYPOINT ["pytest", "--alluredir=allure-results", "-sv", "--headless"]
+ENTRYPOINT ["pytest", "--headless"]

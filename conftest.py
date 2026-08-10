@@ -42,15 +42,13 @@ def create_browser(browser: str, headless: str = None):
             options.add_argument("--no-sandbox")
             options.add_argument("--disable-dev-shm-usage")
             options.add_argument("--disable-gpu")
-        service = ChromeService(ChromeDriverManager().install())
-        return webdriver.Chrome(options=options, service=service)
+        return webdriver.Chrome(options=options)
 
     elif browser == "firefox":
         options = FirefoxOptions()
         if headless:
             options.add_argument("--headless")
-        service = FirefoxService(GeckoDriverManager().install())
-        return webdriver.Firefox(options=options, service=service)
+        return webdriver.Firefox(options=options)
 
     else:
         raise ValueError("Unsupported browser:", browser)
