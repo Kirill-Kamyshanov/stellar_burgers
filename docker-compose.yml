@@ -1,0 +1,25 @@
+x-common_settings: &common_settings
+  user: root
+  shm_size: 2gb
+  volumes:
+    - ./allure-results:/framework/allure-results
+  build:
+    context: .
+
+services:
+  tests_chrome:
+    <<: *common_settings
+    build:
+      dockerfile: Dockerfile.chrome
+    command: "--browser=chrome"
+    profiles:
+      - chrome
+
+
+  tests_firefox:
+    <<: *common_settings
+    build:
+      dockerfile: Dockerfile.firefox
+    command: "--browser=firefox"
+    profiles:
+      - firefox
