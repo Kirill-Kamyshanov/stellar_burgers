@@ -1,9 +1,10 @@
-from base.base_page import BasePage
 import allure
+
+from base.base_page import BasePage
 
 
 class RegisterPage(BasePage):
-    endpoint = '/register'
+    endpoint = "/register"
 
     _LOGIN_BUTTON_LOC = ("xpath", '//a[text()="Войти"]')
     # Форма регистрации

@@ -1,7 +1,7 @@
 from selenium.webdriver import ActionChains
 from selenium.webdriver.remote.webelement import WebElement
-from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.wait import WebDriverWait
 
 
 class UIHelper:
@@ -22,7 +22,7 @@ class UIHelper:
         return self.wait.until(EC.presence_of_element_located(locator))
 
     def assert_element_located(self, locator: tuple):
-        assert self.find_element(locator).is_displayed(), f"Ожидаемый элемент не отображается"
+        assert self.find_element(locator).is_displayed(), "Ожидаемый элемент не отображается"
 
     def fill(self, locator: tuple, text: str):
         """Заполнение текстового поля. Поиск с явным ожиданием отображения и предварительная очистка текста"""

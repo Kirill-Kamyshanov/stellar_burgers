@@ -1,8 +1,17 @@
-from base.base_page import BasePage
 import allure
+
+from base.base_page import BasePage
 
 
 class MainPage(BasePage):
+    def __init__(self, driver, timeout: int):
+        super().__init__(driver, timeout)
+        self.sectors = {
+            "filling": self._FILLING_SECTOR_LOC,
+            "buns": self._BUNS_SECTOR_LOC,
+            "sauces": self._SAUCES_SECTOR_LOC,
+        }
+
     endpoint = None
 
     _LOGIN_BUTTON_LOC = ("xpath", '//button[text()="Войти в аккаунт"]')
@@ -17,10 +26,10 @@ class MainPage(BasePage):
     _BUNS_SECTOR_SIDE_TITLE_LOC = ("xpath", '//h2[text()="Булки"]')
     _SAUCES_SECTOR_SIDE_TITLE_LOC = ("xpath", '//h2[text()="Соусы"]')
 
-    sectors = {"filling": _FILLING_SECTOR_LOC,
-               "buns": _BUNS_SECTOR_LOC,
-               "sauces": _SAUCES_SECTOR_LOC
-               }
+    # sectors = {"filling": _FILLING_SECTOR_LOC,
+    #            "buns": _BUNS_SECTOR_LOC,
+    #            "sauces": _SAUCES_SECTOR_LOC
+    #            }
 
     @allure.step("Переход на страницу авторизации для анрега через кнопку 'Войти в аккаунт'")
     def click_enter_acc_button(self):

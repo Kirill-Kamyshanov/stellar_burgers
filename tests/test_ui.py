@@ -1,12 +1,12 @@
-import pytest
 import allure
+import pytest
+
 from base.base_test import BaseTest
 
 
 @pytest.mark.regression
 @allure.feature("Auth")
 class TestsAuth(BaseTest):
-
     @allure.title("Авторизация через кнопку 'Войти в аккаунт' на главной странице")
     @pytest.mark.smoke
     def test_auth_from_main_page_by_enter_acc_button(self, auth_creds: tuple[str, str]):
@@ -54,7 +54,6 @@ class TestsAuth(BaseTest):
 
 @allure.feature("Register")
 class TestRegister(BaseTest):
-
     @allure.title("Успешная регистрация")
     @pytest.mark.smoke
     def test_registration_success(self, register_data: tuple[str, str, str]):
@@ -107,7 +106,6 @@ class TestRegister(BaseTest):
 
 @allure.feature("Navigation")
 class TestNavigation(BaseTest):
-
     @allure.title("Проверка перехода в 'Личный кабинет'")
     @pytest.mark.smoke
     def test_go_to_account(self, auth_creds: tuple[str, str]):
@@ -155,12 +153,14 @@ class TestNavigation(BaseTest):
             self.login_page.check_login_page_opened()
 
     @pytest.mark.smoke
-    @pytest.mark.parametrize("sector, another",
-                             [
-                                 ("sauces", "filling"),
-                                 ("buns", "sauces"),
-                                 ("filling", "sauces"),
-                             ])
+    @pytest.mark.parametrize(
+        "sector, another",
+        [
+            ("sauces", "filling"),
+            ("buns", "sauces"),
+            ("filling", "sauces"),
+        ],
+    )
     def test_go_to_specific_sector(self, sector: str, another: str):
         """Проверка перехода к определённому разделу на главной странице.
         Клик сначала по другому сектору, т.к. 'buns' заранее предвыбран. Проверяется навигация

@@ -1,5 +1,6 @@
-from base.base_page import BasePage
 import allure
+
+from base.base_page import BasePage
 
 
 class ForgotPasswordPage(BasePage):
